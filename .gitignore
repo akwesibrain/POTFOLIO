@@ -1,0 +1,9 @@
+node_modules/
+shots/
+explore/
+review/
+__pycache__/
+pending.json
+preview/*.html
+preview/partners.png
+.env*

@@ -1,0 +1,162 @@
+{
+  "company": "Box For Less",
+  "telephone": "+233 20 000 0093",
+  "hours": "8:00 AM – 5:00 PM",
+  "menu": {
+    "/": "Home",
+    "/about": "About Us",
+    "/products": "Products & Brands",
+    "/services": "Our Services",
+    "/partner": "Partner With Us",
+    "/contact": "Contact Us"
+  },
+  "headline": "Quality food and FMCG products, supplied to businesses across Ghana.",
+  "intro": [
+    "Box For Less is a wholesale distributor of trusted brands, with reliable stock, competitive trade pricing and dependable delivery.",
+    "We connect international brands with local businesses, making quality products accessible to retailers, wholesalers and hospitality businesses throughout Ghana."
+  ],
+  "benefits": [
+    [
+      "Wide Brand Range",
+      "Discover a diverse selection of trusted international brands across food, beverages and household product categories."
+    ],
+    [
+      "Reliable Supply",
+      "Our warehousing and distribution operations support dependable product supply and efficient order fulfilment."
+    ],
+    [
+      "Built for Trade",
+      "We provide competitive trade pricing and dedicated business support to help our customers grow."
+    ]
+  ],
+  "aboutTitle": "Connecting Global Brands with Ghanaian Businesses.",
+  "about": [
+    "Established approximately in 2023, Box For Less is a Ghana-based FMCG importation, wholesale and distribution company dedicated to supplying quality products to businesses nationwide.",
+    "We import trusted brands from Lebanon and distribute them across all 16 regions of Ghana, serving supermarkets, retailers, wholesalers, restaurants, hotels and catering businesses.",
+    "Our approach is built on dependable supply, competitive trade pricing and strong business relationships. We understand the importance of consistent product availability and work to support the evolving needs of our customers.",
+    "As part of the Double A Group, Box For Less is committed to building sustainable partnerships and contributing to the growth of Ghana's wholesale and retail industries."
+  ],
+  "productsTitle": "A World of Trusted Brands.",
+  "productsIntro": "Explore our diverse portfolio of international food, beverage and household brands. Box For Less brings quality products from Lebanon to businesses throughout Ghana, offering a comprehensive selection tailored to the needs of retailers, wholesalers and hospitality businesses.",
+  "brands": [
+    "Al Amir",
+    "Judi",
+    "Abido",
+    "Castania",
+    "Barista",
+    "MACCAW",
+    "Danway Iceberg",
+    "UNO",
+    "Golden Chtoura",
+    "Spartan",
+    "Laziza",
+    "Al-Koura",
+    "Plein Soleil",
+    "Le Grand Chef",
+    "GURU",
+    "BONPRIX"
+  ],
+  "servicesTitle": "Reliable Supply. Nationwide Distribution.",
+  "servicesIntro": "Box For Less provides wholesale supply and distribution services designed to help businesses maintain reliable stock and access quality international products.",
+  "services": [
+    [
+      "Wholesale Supply",
+      "We supply food, beverages and FMCG products in case and bulk quantities to retailers, supermarkets, wholesalers and hospitality businesses."
+    ],
+    [
+      "International Importation",
+      "We source trusted products from Lebanon, connecting international suppliers with Ghana's retail and wholesale markets."
+    ],
+    [
+      "Nationwide Distribution",
+      "Our distribution network serves businesses across all 16 regions of Ghana, helping customers access quality products wherever they operate."
+    ],
+    [
+      "Warehousing and Collection",
+      "Our warehousing operations support product storage, order preparation and direct warehouse collection."
+    ],
+    [
+      "Trade Account Pricing",
+      "We offer trade pricing based on customer categories and agreed account terms."
+    ],
+    [
+      "Dedicated Customer Support",
+      "Our team supports customers with product enquiries, orders, stock availability and business account requirements."
+    ]
+  ],
+  "network": [
+    "From Lebanon to Ghana.",
+    "Our international sourcing and local distribution operations connect trusted Lebanese brands with businesses throughout Ghana.",
+    "Through wholesale supply and dependable distribution, Box For Less supports customers across the country's 16 regions."
+  ],
+  "regions": [
+    "Greater Accra",
+    "Ashanti",
+    "Central",
+    "Eastern",
+    "Western",
+    "Western North",
+    "Volta",
+    "Oti",
+    "Northern",
+    "Savannah",
+    "North East",
+    "Upper East",
+    "Upper West",
+    "Bono",
+    "Bono East",
+    "Ahafo"
+  ],
+  "partnerships": [
+    "Building Partnerships That Drive Growth.",
+    "Strong business relationships are at the heart of Box For Less. We work with businesses across the retail, wholesale and hospitality sectors, supporting their product supply and distribution needs."
+  ],
+  "partners": [
+    "Let's Grow Together.",
+    "Whether you are a retailer seeking reliable wholesale supply or an international supplier looking to enter the Ghanaian market, Box For Less welcomes opportunities to build mutually beneficial business relationships.",
+    "Access a diverse selection of trusted products, competitive trade pricing and dedicated customer support.",
+    "Button: Become a Customer",
+    "Partner with Box For Less to introduce your products to businesses across Ghana through our wholesale and distribution network.",
+    "Button: Supply to Us"
+  ],
+  "why": [
+    [
+      "Quality Products",
+      "A diverse range of trusted international products selected to meet business needs."
+    ],
+    [
+      "Nationwide Reach",
+      "Distribution coverage across all 16 regions of Ghana."
+    ],
+    [
+      "Competitive Trade Pricing",
+      "Trade pricing designed to support retailers, wholesalers and hospitality businesses."
+    ],
+    [
+      "Dependable Supply",
+      "Warehousing and distribution operations focused on consistent product availability."
+    ],
+    [
+      "Strong Business Relationships",
+      "A commitment to long-term partnerships with customers and suppliers."
+    ]
+  ],
+  "contact": [
+    "Let's Talk Business.",
+    "Have questions about our products, wholesale pricing, distribution services or partnership opportunities? Contact the Box For Less team to discuss how we can support your business."
+  ],
+  "fields": [
+    "Full name",
+    "Business name",
+    "Business type",
+    "Phone number",
+    "Email address",
+    "Subject",
+    "Message"
+  ],
+  "footer": "Box For Less is a Ghana-based FMCG importation, wholesale and distribution company connecting trusted international brands with businesses across Ghana.",
+  "seo": [
+    "Box For Less | FMCG Importation & Wholesale Distribution Ghana",
+    "Box For Less imports trusted brands from Lebanon and supplies food, beverages and FMCG products to retailers, wholesalers and hospitality businesses across Ghana."
+  ]
+}

@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 440" preserveAspectRatio="none">
+<defs>
+ <filter id="sea" x="-30%" y="-15%" width="160%" height="130%">
+  <feTurbulence type="fractalNoise" baseFrequency=".092 .045" numOctaves="4" seed="5" result="foam"/>
+  <feDisplacementMap in="SourceGraphic" in2="foam" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+  <feGaussianBlur stdDeviation="1.3"/>
+ </filter>
+</defs>
+<g filter="url(#sea)" stroke="#ccf5ff" fill="none">
+<path d="M87 10 Q88 110 13 425 M153 10 Q152 110 227 425" stroke-width="12"/>
+<path d="M110 0 Q112 120 40 430 M130 0 Q128 120 200 430" stroke-width="14" opacity=".6"/>
+<path d="M120 0 L120 440" stroke-width="56" opacity=".54"/>
+<path d="M109 0 Q113 150 80 424 M131 0 Q127 150 160 424" stroke-width="14"/>
+</g></svg>
