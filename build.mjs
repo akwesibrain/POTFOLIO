@@ -1,4 +1,4 @@
-import {mark,icon,goods,cases,atlas,emblem} from './art.mjs'
+import {icon,goods,cases,atlas,wordmark} from './art.mjs'
 import {existsSync,readdirSync,readFileSync,writeFileSync,mkdirSync,copyFileSync,rmSync} from 'node:fs'
 const read=name=>JSON.parse(readFileSync(name,'utf8'))
 const c=read('content.json'),pending=existsSync('pending.json')?read('pending.json'):{retail:[],hospitality:[],catalogue:[]}
@@ -33,16 +33,32 @@ mkdirSync('dist/brands',{recursive:true})
 const key=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'')
 const logos=new Map(readdirSync(logoDir).filter(file=>/^[a-z0-9_ .-]+\.(png|webp|jpe?g|avif)$/i.test(file))
  .map(file=>[key(file.replace(/\.[^.]+$/,'')).replace(/^logo|logo$/g,''),file]))
+// A brand tile: the logo large, the brand name small underneath. A brand with no logo file yet
+// shows its initials in the logo space, so the grid stays even.
+const pngSize=file=>{const b=readFileSync(file);return b.toString('ascii',12,16)==='IHDR'?[b.readUInt32BE(16),b.readUInt32BE(20)]:null}
 function brandTile(name){
  const id=key(name)
  const file=logos.get(id)||logos.get(({judi:'judilebanon',abido:'abidospices',danwayiceberg:'danway'})[id])
- if(!file)return '<li><span>'+esc(name)+'</span></li>'
+ const caption='<span class="brand-name">'+esc(name)+'</span></li>'
+ if(!file){
+  const initials=name.split(/[\s-]+/).filter(w=>!/^al$/i.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase()
+  return '<li><span class="brand-logo"><span class="brand-initials" aria-hidden="true">'+esc(initials)+'</span></span>'+caption
+ }
  const url='/brands/'+file
  copyFileSync(logoDir+'/'+file,'dist'+url)
- return `<li><img src="/brands/${encodeURIComponent(file)}" alt="${esc(name)}" decoding="async"></li>`
+ const size=pngSize(logoDir+'/'+file)
+ return `<li><span class="brand-logo"><img src="/brands/${encodeURIComponent(file)}" alt="" ${size?`width="${size[0]}" height="${size[1]}" `:''}loading="lazy" decoding="async"></span>${caption}`
 }
 const brandGrid='<ul class="names">'+c.brands.map(brandTile).join('')+'</ul>'
 const brands=section('brands',heading('Featured Brands')+brandGrid+actions(pricing+catalogue))
+// Product range coverflow. Photos are Unsplash stock placeholders until real product shots are supplied.
+const chevron=d=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
+const photo=id=>`https://images.unsplash.com/photo-${id}?w=640&h=640&fit=crop&q=70&auto=format`
+const rangeCards=c.range.map(([title,text,id,alt,use],i)=>`<figure class="coverflow-card" role="group" aria-roledescription="slide" aria-label="${i+1} of ${c.range.length}: ${esc(title)}"><img src="${photo(id)}" alt="${esc(alt)}" width="640" height="640" loading="lazy" decoding="async" draggable="false"><figcaption><strong>${esc(title)}</strong>${p(text)}<dl><div><dt>Supplied in</dt><dd>Cases &amp; bulk</dd></div><div><dt>Ideal for</dt><dd>${esc(use)}</dd></div><div><dt>Delivery</dt><dd>All 16 regions</dd></div></dl></figcaption></figure>`).join('')
+const range=section('range',small('Our Product Range')+heading(c.rangeTitle)+p(c.rangeIntro)+
+ `<div class="coverflow" role="region" aria-roledescription="carousel" aria-label="Product categories"><div class="coverflow-stage"><div class="coverflow-frame" tabindex="0"><div class="coverflow-track">${rangeCards}</div></div>`+
+ `<button type="button" class="coverflow-nav prev" aria-label="Previous category" hidden>${chevron('m15 18-6-6 6-6')}</button><button type="button" class="coverflow-nav next" aria-label="Next category" hidden>${chevron('m9 18 6-6-6-6')}</button></div>`+
+ `<div class="coverflow-caption" aria-live="polite"></div><div class="coverflow-dots" hidden>${c.range.map(([title])=>`<button type="button" aria-label="Show ${esc(title)}"></button>`).join('')}</div></div>`)
 const partnerNames=[...pending.retail,...pending.hospitality]
 const partnerGrid=section('business-partners','<h2 id="business-partners">Business Partners</h2>'+
  '<button class="partner-play" type="button" hidden>Pause</button><div class="partner-window" role="region" aria-labelledby="business-partners" tabindex="0"><ul class="partner-grid">'+partnerNames.map((name,i)=>{
@@ -60,10 +76,17 @@ const faq=[
 ]
 const questions=section('faq',split(heading('Frequently asked questions')+pill('/contact','Contact Us'),faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary>'+p(a)+'</details>').join('')))
 const purpose=pending.purposeApproved?section('news',split(heading('Our Mission')+p(pending.mission),heading('Our Vision')+p(pending.vision))+heading('Our Core Values')+cards(pending.values)):''
-const hero=section('orbit',`<canvas id="earth" width="1100" height="1100" aria-label="Box For Less distribution across Ghana"></canvas>
-<div class="copy"><div class="route-label"><span>Lebanon</span><i aria-hidden="true"></i><span>Ghana</span></div>
+// Hero: three drifting rows of product and supply-chain photos that melt at the edges (marquee.js).
+// Photos must allow cross-origin use for WebGL; Unsplash does. They are stock placeholders for real photography.
+const heroPhoto=id=>`https://images.unsplash.com/photo-${id}?w=720&h=540&fit=crop&q=70&auto=format`
+const heroRows=c.heroRows.map(row=>row.map(([id,alt])=>({src:heroPhoto(id),alt})))
+const hero=`<section class="marquee-hero" tabindex="0" aria-roledescription="image marquee" aria-label="Products and supply chain" aria-describedby="marquee-hint" aria-keyshortcuts="ArrowLeft ArrowRight">
+<canvas aria-hidden="true"></canvas><div class="marquee-panel" aria-hidden="true"></div>
+<div class="marquee-copy"><div class="route-label"><span>Lebanon</span><i aria-hidden="true"></i><span>Ghana</span></div>
 <h1>${esc(c.headline).replace('across Ghana.','<strong>across Ghana.</strong>')}</h1>${p(c.intro[0])}${actions(customer+catalogue)}</div>
-<a class="explore" href="#supply">${icon('down')}Explore our business</a>`)
+<p id="marquee-hint" class="visually-hidden">Use the Left and Right arrow keys to push the rows of photos in that direction. With a mouse or touch, drag a row sideways to move it.</p>
+<ul class="visually-hidden" aria-label="Photos in the background">${heroRows.flat().map(({alt})=>'<li>'+esc(alt)+'</li>').join('')}</ul>
+<script type="application/json" class="marquee-data">${JSON.stringify(heroRows).replaceAll('<','\\u003c')}</script></section>`
 const glance=section('glance',heading('Box For Less at a glance')+
  '<dl>'+[
   ['/services',c.regions.length,'Regions served in Ghana'],
@@ -71,7 +94,7 @@ const glance=section('glance',heading('Box For Less at a glance')+
   ['/services',c.services.length,'Trade services']
  ].map(([url,total,label])=>`<div><dt>${link(url,label)}</dt><dd>${total}</dd></div>`).join('')+'</dl>')
 const intro=section('intro overview',split('<h2 id="supply">'+esc(c.aboutTitle)+'</h2>',p(c.intro[1])+pill('/about','About Us'))+cards(c.benefits))
-const home=hero+intro+services()+homeNetwork+brands+'<!--partner-grid-->'+choices+questions
+const home=hero+intro+services()+homeNetwork+range+brands+'<!--partner-grid-->'+choices+questions
 const inputs=c.fields.map((field,i)=>{
  const name=field.toLowerCase().replaceAll(' ','-')
  const input=i===6?'<textarea rows="4" name="message"></textarea>':'<input type="'+(i===3?'tel':i===4?'email':'text')+'" name="'+name+'">'
@@ -82,28 +105,31 @@ const contactPanel=`<div class="call-panel"><a href="tel:${c.telephone.replaceAl
 const pages={
  '/':[c.seo[1],home],
  '/about':[c.footer,banner('/about',c.aboutTitle,c.about[0],atlas,pill('/partner','Partner With Us'))+section('intro story',split(heading('From Lebanon to Ghana.'),paragraphs(c.about.slice(1))))+glance+purpose+why+partnerships],
- '/products':[c.productsIntro,banner('/products',c.productsTitle,c.productsIntro,goods,pricing+catalogue)+brands+(pending.catalogue.length?section('freight',cards(pending.catalogue)):'')],
+ '/products':[c.productsIntro,banner('/products',c.productsTitle,c.productsIntro,goods,pricing+catalogue)+range+brands+(pending.catalogue.length?section('freight',cards(pending.catalogue)):'')],
  '/services':[c.servicesIntro,services(true)+homeNetwork+questions],
  '/partner':[c.partners[1],banner('/partner',c.partners[0],c.partners[1],cases,pill('#customer','For buyers')+pill('#supplier','For suppliers'))+choices+partnerships],
  '/contact':[c.contact[1],section('contact',split(small('Contact Us')+'<h1>'+esc(c.contact[0])+'</h1>'+p(c.contact[1])+contactPanel,enquiry))]
 }
-const logo=`<a href="/" class="wordmark" aria-label="Box For Less home">${mark}<span>Box For Less</span></a>`
+const logo=`<a href="/" class="wordmark" aria-label="Box For Less home"><img src="/logo.png" alt="" width="166" height="128"><span>Box For Less</span></a>`
 const header=`<header class="header">${logo}<nav aria-label="Primary">${links}</nav>${customer}<button class="header-menu-toggle-wrap" aria-label="Open menu" aria-expanded="false" aria-controls="routes">${icon('menu')}</button></header>
 <nav id="routes" aria-label="Site menu" hidden><button aria-label="Close menu">${icon('close')}</button>${links}</nav>`
-const footer=`<footer><div>${logo}${pending.slogan?p(pending.slogan):''}${p(c.footer)}${p('Part of the Double A Group.')}</div><nav aria-label="Quick links"><h3>Quick links</h3>${links}</nav><div><h3>Business enquiries</h3>${contact}</div>
+// Footer: a statement and link columns above a giant monoline wordmark that doubles as a keep-it-up game (rally.js).
+const startLinks=['Become a Customer','Request Our Catalogue','Request Trade Pricing','Supply to Us'].map(topic=>link('/contact?subject='+encodeURIComponent(topic),topic)).join('')
+const footer=`<footer class="rally-footer"><div class="footer-top"><div class="footer-lead">${logo}<p class="footer-statement">Quality products, supplied across Ghana.</p>${pending.slogan?p(pending.slogan):''}${p(c.footer)}<a class="footer-cta" href="/contact"><span>Talk to our trade team</span><i>${icon('arrow')}</i></a></div>
+<div><h3>Business enquiries</h3>${contact}${p('Part of the Double A Group.')}</div><nav aria-label="Quick links"><h3>Quick links</h3>${links}</nav><nav aria-label="Get started"><h3>Get started</h3>${startLinks}</nav></div>
+<div class="rally">${wordmark('box for less')}<p class="rally-hud" hidden><span>Keep the box up · tap it</span><span>Score <b class="score">0</b></span><span>Best <b class="best">0</b></span></p></div>
 <small>© 2026 Box For Less. All rights reserved. <span><a href="https://www.geoboundaries.org/api/current/gbOpen/GHA/ADM1/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span></small></footer>`
-writeFileSync('preview/favicon.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 54 54"><rect x="-5" y="-5" width="54" height="54" rx="10" fill="#06172c"/>${emblem}</svg>`)
 
 mkdirSync('dist',{recursive:true})
 if(partnerNames.length)copyFileSync('review/partners.png','preview/partners.png')
 if(pending.clientsApproved)copyFileSync('review/partners.png','dist/partners.png')
 else rmSync('dist/partners.png',{force:true})
-for(const name of ['globe.webp','apple-touch-icon.png','icon-512.png','og.png','manrope.woff2','manrope-license.txt','favicon.svg','truck.avif','ship.avif','ocean.jpg','planet.js','world.jpg','lights.png','clouds.png','regions.json','motion.js','partners.js','wake.svg','stars.png','earth.js','ghana.js','local.css','content.css','local.js'])copyFileSync('preview/'+name,'dist/'+name)
+for(const name of ['apple-touch-icon.png','icon-512.png','og.png','manrope.woff2','manrope-license.txt','favicon.png','logo.png','truck.avif','ship.avif','ocean.jpg','motion.js','coverflow.js','rally.js','marquee.js','partners.js','wake.svg','local.css','content.css','local.js'])copyFileSync('preview/'+name,'dist/'+name)
 for(const [path,[description,body]] of Object.entries(pages)){
  const title=esc(path==='/'?c.seo[0]:c.menu[path]+' | Box For Less')
  const html=`<!doctype html><html lang="en-GH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${esc(description)}"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Box For Less"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${esc(description)}">
-<meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/og.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="icon" href="/favicon.svg">${path==='/'?'<link rel="preload" href="/globe.webp" as="image">':''}<link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/local.css"><link rel="stylesheet" href="/content.css"><script defer src="/local.js"></script></head>
+<meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/og.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">${path==='/'?'<link rel="preconnect" href="https://images.unsplash.com" crossorigin>':''}<link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/local.css"><link rel="stylesheet" href="/content.css"><script defer src="/local.js"></script></head>
 <body class="body page-${path.slice(1)||'home'}">${header.replaceAll('href="'+path+'"','href="'+path+'" aria-current="page"')}<main id="uc">${body}${path==='/contact'?'':section('news closing',heading(c.contact[0])+pill('/contact','Contact Us'))}</main>${footer}</body></html>`
  const name=path.slice(1)||'index'
  writeFileSync('preview/'+name+'.html',html.replace('<!--partner-grid-->',partnerNames.length?partnerGrid:''))
