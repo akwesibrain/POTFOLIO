@@ -1,6 +1,5 @@
 ﻿const viewport=document.querySelector('.partner-window')
 const list=viewport.querySelector('.partner-grid')
-const toggle=document.querySelector('.partner-play')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const copy=list.cloneNode(true)
 copy.className='partner-grid duplicate'
@@ -26,15 +25,11 @@ function tick(now){
  frame=requestAnimationFrame(tick)
 }
 function update(){
- toggle.hidden=false
- toggle.textContent=paused?'Play':'Pause'
- toggle.setAttribute('aria-label',toggle.textContent+' partner logos')
  cancelAnimationFrame(frame)
  last=0
  if(visible&&!paused&&!drag&&!document.hidden)frame=requestAnimationFrame(tick)
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(viewport)
-toggle.onclick=()=>{paused=!paused;resumeAt=0;update()}
 reduced.onchange=()=>{paused=reduced.matches;update()}
 document.addEventListener('visibilitychange',update)
 viewport.onpointerdown=e=>{

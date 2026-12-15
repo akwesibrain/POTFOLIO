@@ -39,3 +39,26 @@ export const goods=`<svg class="goods" viewBox="0 0 560 445" role="img" aria-lab
 <path stroke="#6f4727" stroke-width="4" fill="none" d="M378 362v-29m-8 12 8-12 9 7m12 15v-29m-8 12 8-12 9 7m-40 39 43-14"/></svg>`
 export const cases=`<svg class="cases" viewBox="0 0 560 460" role="img" aria-label="Stacked wholesale cartons">
 ${[[77,115,'#6492af','#46799b','#25516f'],[237,116,'#ffda85','#ffb642','#c57828'],[156,161,'#ffe3a2','#ffc258','#e19133'],[155,7,'#d6eeff','#95bfdc','#588db6']].map(([x,y,a,b,c])=>`<g transform="translate(${x},${y})"><path fill="${a}" d="M0 65 126 0l122 65-122 63z"/><path fill="${b}" d="M0 65l126 63v141L0 205Z"/><path fill="${c}" d="M248 65l-122 63v141l122-64Z"/><path fill="#fff" opacity=".56" d="M48 90 172 24l27 15L75 104v46L48 136Z"/><path stroke="#123550" stroke-width="5" d="M148 184v44m8-48v44m11-49v44m7-49v44m13-51v44m9-49v44m10-49v44"/></g>`).join('')}</svg>`
+
+// Monoline footer wordmark. Glyphs sit on a baseline at y=100 (x-height 40, ascender 0), drawn as single strokes.
+const glyphs={
+ b:[72,'M7 2V98M7 70A29 29 0 0 0 65 70A29 29 0 0 0 7 70'],
+ o:[60,'M0 70A30 30 0 0 0 60 70A30 30 0 0 0 0 70'],
+ x:[60,'M3 42 57 98M57 42 3 98'],
+ f:[48,'M46 8C38-1 18 0 18 24V98M2 44H42'],
+ r:[46,'M7 42V98M7 68C9 50 24 41 44 43'],
+ l:[30,'M8 2V80C8 94 16 99 28 97'],
+ e:[60,'M1 70H59A29 29 0 1 0 51 91'],
+ s:[58,'M52 50C46 42 38 40 30 40 16 40 9 47 9 55 9 64 18 67 30 69 44 71 52 75 52 85 52 94 43 100 30 100 19 100 11 96 6 90']
+}
+export function wordmark(text){
+ let x=0,out=''
+ for(const ch of text){
+  if(ch===' '){x+=28;continue}
+  const [w,d]=glyphs[ch]
+  out+=`<g transform="translate(${x} 0)"><g class="glyph" data-left="${x}" data-width="${w}"><path d="${d}"/></g></g>`
+  x+=w+20
+ }
+ // Headroom above the letters is the box's airspace.
+ return `<svg class="rally-word" viewBox="-14 -160 ${x+8} 280" role="img" aria-label="Box For Less">${out}</svg>`
+}

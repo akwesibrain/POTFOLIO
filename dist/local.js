@@ -21,15 +21,14 @@ new ResizeObserver(fitNavigation).observe(header)
 document.fonts.ready.then(fitNavigation)
 new MutationObserver(fitNavigation).observe(header,{characterData:true,subtree:true,childList:true})
 fitNavigation()
+// The bar gains a soft shadow once the page scrolls under it.
+const markScrolled=()=>header.classList.toggle('scrolled',scrollY>4)
+addEventListener('scroll',markScrolled,{passive:true})
+markScrolled()
 toggle.onclick=()=>setMenu(true)
 menu.querySelector('button').onclick=()=>setMenu(false)
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&!menu.hidden)setMenu(false)
-})
-const globe=document.querySelector('#earth')
-if(globe)import('/earth.js').then(()=>{
- globe.classList.add('rendered')
- globe.setAttribute('aria-label','Box For Less imports from Lebanon and distributes across all 16 regions of Ghana.')
 })
 const form=document.querySelector('form')
 if(form){
@@ -42,3 +41,6 @@ if(form){
 }
 if(document.querySelector('.brands,.truck'))import('/motion.js')
 if(document.querySelector('.partner-window'))import('/partners.js')
+if(document.querySelector('.coverflow'))import('/coverflow.js')
+if(document.querySelector('.rally'))import('/rally.js')
+if(document.querySelector('.marquee-hero'))import('/marquee.js')
