@@ -1,4 +1,4 @@
-import {icon,goods,cases,atlas,wordmark} from './art.mjs'
+import {icon,wordmark} from './art.mjs'
 import {existsSync,readdirSync,readFileSync,writeFileSync,mkdirSync,copyFileSync,rmSync} from 'node:fs'
 const read=name=>JSON.parse(readFileSync(name,'utf8'))
 const c=read('content.json'),pending=existsSync('pending.json')?read('pending.json'):{retail:[],hospitality:[],catalogue:[]}
@@ -22,6 +22,23 @@ const section=(cls,body)=>'<section class="'+cls+'">'+body+'</section>'
 const split=(left,right)=>'<div class="split"><div>'+left+'</div><div>'+right+'</div></div>'
 const actions=buttons=>'<div class="actions">'+buttons+'</div>'
 const banner=(path,title,description,art,buttons='')=>section('live-banner '+path.slice(1),'<div class="live-title">'+small(c.menu[path])+'<h1>'+esc(title)+'</h1>'+p(description)+(buttons?actions(buttons):'')+'</div>'+art)
+const productBanner=section('live-banner products product-banner',
+ '<div class="live-title">'+small('Products & Brands')+'<h1>A world of<br>trusted <em>brands.</em></h1>'+p('Food, beverages and household essentials for retailers, wholesalers and hospitality businesses across Ghana.')+
+ actions('<a class="pill" href="#featured-products">Explore Featured Products'+icon('down')+'</a>')+'</div>'+
+ '<div class="product-origin"><div class="product-origin-mark" aria-hidden="true">'+icon('box')+'</div><span>Wholesale distribution</span><strong>From Lebanon.<br>Across Ghana.</strong>'+p('Supplied in cases and bulk.')+'</div>')
+const featuredItems=[
+ ['Spices & Seasonings','Abido','Chicken Spices','50 g','abido-chicken-spices.png',1167,1348],
+ ['Nuts & Snacks','Fantasia','Peanut Curls','50 g','fantasia-peanut-curls.png',1086,1448],
+ ['Pantry & Condiments','Yamama','Pomegranate Molasses','750 ml','yamama-pomegranate-molasses.png',1024,1536],
+ ['Household Essentials','Carmel','Cotton Flowers Cleaner','800 ml','carmel-cotton-flowers-cleaner.png',443,724]
+]
+const featuredProducts='<section class="featured-products" id="featured-products" aria-labelledby="featured-products-title">'+
+ '<div class="featured-heading"><div>'+small('Selected for your shelves')+'<h2 id="featured-products-title">Featured Products</h2></div>'+
+ p('A selection from our wholesale range.')+'</div>'+
+ '<ul class="featured-grid">'+featuredItems.map(([category,brand,name,size,file,w,h])=>
+  '<li><article class="featured-card"><div class="featured-photo"><img src="/products/featured/'+file+'" width="'+w+'" height="'+h+'" alt="'+esc(brand+' '+name)+'" loading="lazy" decoding="async"></div>'+
+ '<div class="featured-copy"><span class="featured-category">'+esc(category)+'</span><h3>'+esc(brand)+'</h3><div class="featured-meta">'+p(name)+'<span>'+esc(size)+'</span></div></div></article></li>').join('')+'</ul>'+
+ actions(pricing)+'</section>'
 const truck='<img class="truck" src="/truck.avif" alt="Cargo truck carrying a container">'
 const ship='<div class="vessel"><div class="wake"></div><img class="ship" src="/ship.avif" alt="Container ship viewed from above"></div>'
 const homeNetwork=section('sea distribution',heading(c.network[0])+ship+paragraphs(c.network.slice(1))+list(c.regions))
@@ -51,6 +68,7 @@ function brandTile(name){
 }
 const brandGrid='<ul class="names">'+c.brands.map(brandTile).join('')+'</ul>'
 const brands=section('brands',heading('Featured Brands')+brandGrid+actions(pricing+catalogue))
+const productBrands=section('brands',heading('Featured Brands')+brandGrid+actions(catalogue))
 // Product range coverflow. Photos are Unsplash stock placeholders until real product shots are supplied.
 const chevron=d=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
 const photo=id=>`https://images.unsplash.com/photo-${id}?w=640&h=640&fit=crop&q=70&auto=format`
@@ -61,10 +79,14 @@ const range=section('range',small('Our Product Range')+heading(c.rangeTitle)+p(c
  `<div class="coverflow-caption" aria-live="polite"></div><div class="coverflow-dots" hidden>${c.range.map(([title])=>`<button type="button" aria-label="Show ${esc(title)}"></button>`).join('')}</div></div>`)
 const partnerNames=[...pending.retail,...pending.hospitality]
 const partnerGrid=section('business-partners','<h2 id="business-partners">Business Partners</h2>'+
- '<button class="partner-play" type="button" hidden>Pause</button><div class="partner-window" role="region" aria-labelledby="business-partners" tabindex="0"><ul class="partner-grid">'+partnerNames.map((name,i)=>{
+ '<div class="partner-window" role="region" aria-labelledby="business-partners" tabindex="0"><ul class="partner-grid">'+partnerNames.map((name,i)=>{
   const x=(i%4)*250+15,y=Math.floor(i/4)*155+9
   return '<li><div aria-hidden="true" class="partner-symbol" style="background-position:'+x/7.8+'% '+y/8.24+'%"></div><span>'+esc(name)+'</span></li>'
  }).join('')+'</ul></div>')
+const partnerHero='<section class="live-banner partner partner-hero" aria-labelledby="partner-hero-title">'+
+ '<div class="live-title">'+small(c.menu['/partner'])+'<h1 id="partner-hero-title">'+esc(c.partners[0])+'</h1>'+
+ p('Whether you buy for a business in Ghana or want to supply the market, we can help you find the right way to work with Box For Less.')+
+ actions(pill('#customer','For buyers')+pill('#supplier','For suppliers'))+'</div></section>'
 const partnerships=section('intro',heading(c.partnerships[0])+p(c.partnerships[1]))+'<!--partner-grid-->'
 const choices=section('news choices',split(icon('shop')+'<h2 id="customer">Become a Customer</h2>'+p(c.partners[2])+p('Tell us your business type, the products you need and your preferred collection or delivery location.')+customer,icon('box')+'<h2 id="supplier">Become a Supplier</h2>'+p(c.partners[4])+p('Introduce your brand, the range you offer and the quantities you can supply.')+request('Supply to Us')))
 const faq=[
@@ -104,10 +126,10 @@ const enquiry=`<form><h2 id="topic">Business enquiries</h2><p>Call our team for 
 const contactPanel=`<div class="call-panel"><a href="tel:${c.telephone.replaceAll(' ','')}" class="pill">${icon('phone')} Call ${esc(c.telephone)}</a><div>${icon('clock')}<div>Opening hours<strong>${esc(c.hours)}</strong></div></div></div>`
 const pages={
  '/':[c.seo[1],home],
- '/about':[c.footer,banner('/about',c.aboutTitle,c.about[0],atlas,pill('/partner','Partner With Us'))+section('intro story',split(heading('From Lebanon to Ghana.'),paragraphs(c.about.slice(1))))+glance+purpose+why+partnerships],
- '/products':[c.productsIntro,banner('/products',c.productsTitle,c.productsIntro,goods,pricing+catalogue)+range+brands+(pending.catalogue.length?section('freight',cards(pending.catalogue)):'')],
+ '/about':[c.footer,banner('/about',c.aboutTitle,c.about[0],'',pill('/partner','Partner With Us'))+section('intro story',split(heading('From Lebanon to Ghana.'),paragraphs(c.about.slice(1))))+glance+purpose+why+partnerships],
+ '/products':[c.productsIntro,productBanner+featuredProducts+range+productBrands+(pending.catalogue.length?section('freight',cards(pending.catalogue)):'')],
  '/services':[c.servicesIntro,services(true)+homeNetwork+questions],
- '/partner':[c.partners[1],banner('/partner',c.partners[0],c.partners[1],cases,pill('#customer','For buyers')+pill('#supplier','For suppliers'))+choices+partnerships],
+ '/partner':[c.partners[1],partnerHero+choices+partnerships],
  '/contact':[c.contact[1],section('contact',split(small('Contact Us')+'<h1>'+esc(c.contact[0])+'</h1>'+p(c.contact[1])+contactPanel,enquiry))]
 }
 const logo=`<a href="/" class="wordmark" aria-label="Box For Less home"><img src="/logo.png" alt="" width="166" height="128"><span>Box For Less</span></a>`
@@ -124,7 +146,9 @@ mkdirSync('dist',{recursive:true})
 if(partnerNames.length)copyFileSync('review/partners.png','preview/partners.png')
 if(pending.clientsApproved)copyFileSync('review/partners.png','dist/partners.png')
 else rmSync('dist/partners.png',{force:true})
-for(const name of ['apple-touch-icon.png','icon-512.png','og.png','manrope.woff2','manrope-license.txt','favicon.png','logo.png','truck.avif','ship.avif','ocean.jpg','motion.js','coverflow.js','rally.js','marquee.js','partners.js','wake.svg','local.css','content.css','local.js'])copyFileSync('preview/'+name,'dist/'+name)
+for(const name of ['about-warehouse.jpg','partner-together.jpg','apple-touch-icon.png','icon-512.png','og.png','manrope.woff2','manrope-license.txt','favicon.png','logo.png','truck.avif','ship.avif','ocean.jpg','motion.js','coverflow.js','rally.js','marquee.js','partners.js','wake.svg','local.css','content.css','local.js'])copyFileSync('preview/'+name,'dist/'+name)
+mkdirSync('dist/products/featured',{recursive:true})
+for(const [,,,,file] of featuredItems)copyFileSync('preview/products/featured/'+file,'dist/products/featured/'+file)
 for(const [path,[description,body]] of Object.entries(pages)){
  const title=esc(path==='/'?c.seo[0]:c.menu[path]+' | Box For Less')
  const html=`<!doctype html><html lang="en-GH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -138,5 +162,3 @@ for(const [path,[description,body]] of Object.entries(pages)){
  writeFileSync(dir+'/index.html',html.replace('<!--partner-grid-->',pending.clientsApproved?partnerGrid:''))
 }
 console.log('Built six static Box For Less pages in dist/')
-
-
