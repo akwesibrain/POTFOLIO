@@ -72,9 +72,25 @@ const productBrands=section('brands',heading('Featured Brands')+brandGrid+action
 // Product range coverflow. Photos are Unsplash stock placeholders until real product shots are supplied.
 const chevron=d=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
 const photo=id=>`https://images.unsplash.com/photo-${id}?w=640&h=640&fit=crop&q=70&auto=format`
-const rangeCards=c.range.map(([title,text,id,alt,use],i)=>`<figure class="coverflow-card" role="group" aria-roledescription="slide" aria-label="${i+1} of ${c.range.length}: ${esc(title)}"><img src="${photo(id)}" alt="${esc(alt)}" width="640" height="640" loading="lazy" decoding="async" draggable="false"><figcaption><strong>${esc(title)}</strong>${p(text)}<dl><div><dt>Supplied in</dt><dd>Cases &amp; bulk</dd></div><div><dt>Ideal for</dt><dd>${esc(use)}</dd></div><div><dt>Delivery</dt><dd>All 16 regions</dd></div></dl></figcaption></figure>`).join('')
-const range=section('range',small('Our Product Range')+heading(c.rangeTitle)+p(c.rangeIntro)+
- `<div class="coverflow" role="region" aria-roledescription="carousel" aria-label="Product categories"><div class="coverflow-stage"><div class="coverflow-frame" tabindex="0"><div class="coverflow-track">${rangeCards}</div></div>`+
+const homeRangeProducts=new Map([
+ ["Spices & Seasonings", ["abido-chicken-spices.webp", "Abido Chicken Spices, 50 g"]],
+ ["Nuts & Snacks", ["fantasia-peanut-curls.webp", "Fantasia Peanut Curls, 50 g"]],
+ ["Coffee & Hot Drinks", ["mattina-dark-light-hot-chocolate.webp", "Mattina Dark Light Hot Chocolate, 10 g"]],
+ ["Cooking Oils", ["boulos-extra-virgin-olive-oil.webp", "Boulos Premium Extra Virgin Olive Oil, 250 ml"]],
+ ["Juices & Soft Drinks", ["candia-orange-nectar.webp", "Candia Orange Nectar, 180 ml"]],
+ ["Chocolate & Sweets", ["erko-twist-sticks.webp", "Erko Twist Sticks Marshmallows, 70 g"]],
+ ["Biscuits & Bakery", ["elegance-biscotto-double-chocolate.webp", "Elegance Biscotto Double Chocolate, 34 g"]],
+ ["Canned & Preserved Foods", ["california-garden-sweet-corn.webp", "California Garden Whole Kernel Sweet Corn"]],
+ ["Pasta, Rice & Grains", ["al-ajdad-basmati-rice.webp", "Al-Ajdad Long Grain Basmati Rice"]],
+ ["Household Essentials", ["carmel-cotton-flowers-cleaner.webp", "Carmel Cotton Flowers All-Purpose Cleaner, 800 ml"]],
+])
+const rangeCards=(showProducts)=>c.range.map(([title,text,id,alt,use],i)=>{
+ const product=showProducts?homeRangeProducts.get(title):null
+ if(showProducts&&!product)throw new Error("Missing home slider product: "+title)
+ return `<figure class="coverflow-card" role="group" aria-roledescription="slide" aria-label="${i+1} of ${c.range.length}: ${esc(title)}"><img src="${product?"/products/home-slider/"+product[0]:photo(id)}" alt="${esc(product?product[1]:alt)}" width="640" height="640" loading="lazy" decoding="async" draggable="false"><figcaption><strong>${esc(title)}</strong>${product?`<p class="coverflow-product-name">${esc(product[1])}</p>`:""}${p(text)}<dl><div><dt>Supplied in</dt><dd>Cases &amp; bulk</dd></div><div><dt>Ideal for</dt><dd>${esc(use)}</dd></div><div><dt>Delivery</dt><dd>All 16 regions</dd></div></dl></figcaption></figure>`
+}).join('')
+const range=(showProducts=false)=>section(showProducts?'range range-catalogue':'range',small('Our Product Range')+heading(c.rangeTitle)+p(c.rangeIntro)+
+ `<div class="coverflow" role="region" aria-roledescription="carousel" aria-label="Product categories"><div class="coverflow-stage"><div class="coverflow-frame" tabindex="0"><div class="coverflow-track">${rangeCards(showProducts)}</div></div>`+
  `<button type="button" class="coverflow-nav prev" aria-label="Previous category" hidden>${chevron('m15 18-6-6 6-6')}</button><button type="button" class="coverflow-nav next" aria-label="Next category" hidden>${chevron('m9 18 6-6-6-6')}</button></div>`+
  `<div class="coverflow-caption" aria-live="polite"></div><div class="coverflow-dots" hidden>${c.range.map(([title])=>`<button type="button" aria-label="Show ${esc(title)}"></button>`).join('')}</div></div>`)
 const partnerNames=[...pending.retail,...pending.hospitality]
@@ -116,7 +132,7 @@ const glance=section('glance',heading('Box For Less at a glance')+
   ['/services',c.services.length,'Trade services']
  ].map(([url,total,label])=>`<div><dt>${link(url,label)}</dt><dd>${total}</dd></div>`).join('')+'</dl>')
 const intro=section('intro overview',split('<h2 id="supply">'+esc(c.aboutTitle)+'</h2>',p(c.intro[1])+pill('/about','About Us'))+cards(c.benefits))
-const home=hero+intro+services()+homeNetwork+range+brands+'<!--partner-grid-->'+choices+questions
+const home=hero+intro+services()+homeNetwork+range(true)+brands+'<!--partner-grid-->'+choices+questions
 const inputs=c.fields.map((field,i)=>{
  const name=field.toLowerCase().replaceAll(' ','-')
  const input=i===6?'<textarea rows="4" name="message"></textarea>':'<input type="'+(i===3?'tel':i===4?'email':'text')+'" name="'+name+'">'
@@ -127,7 +143,7 @@ const contactPanel=`<div class="call-panel"><a href="tel:${c.telephone.replaceAl
 const pages={
  '/':[c.seo[1],home],
  '/about':[c.footer,banner('/about',c.aboutTitle,c.about[0],'',pill('/partner','Partner With Us'))+section('intro story',split(heading('From Lebanon to Ghana.'),paragraphs(c.about.slice(1))))+glance+purpose+why+partnerships],
- '/products':[c.productsIntro,productBanner+featuredProducts+range+productBrands+(pending.catalogue.length?section('freight',cards(pending.catalogue)):'')],
+ '/products':[c.productsIntro,productBanner+featuredProducts+range()+productBrands+(pending.catalogue.length?section('freight',cards(pending.catalogue)):'')],
  '/services':[c.servicesIntro,services(true)+homeNetwork+questions],
  '/partner':[c.partners[1],partnerHero+choices+partnerships],
  '/contact':[c.contact[1],section('contact',split(small('Contact Us')+'<h1>'+esc(c.contact[0])+'</h1>'+p(c.contact[1])+contactPanel,enquiry))]
@@ -149,6 +165,8 @@ else rmSync('dist/partners.png',{force:true})
 for(const name of ['about-warehouse.jpg','partner-together.jpg','apple-touch-icon.png','icon-512.png','og.png','manrope.woff2','manrope-license.txt','favicon.png','logo.png','truck.avif','ship.avif','ocean.jpg','motion.js','coverflow.js','rally.js','marquee.js','partners.js','wake.svg','local.css','content.css','local.js'])copyFileSync('preview/'+name,'dist/'+name)
 mkdirSync('dist/products/featured',{recursive:true})
 for(const [,,,,file] of featuredItems)copyFileSync('preview/products/featured/'+file,'dist/products/featured/'+file)
+mkdirSync('dist/products/home-slider',{recursive:true})
+for(const [file] of homeRangeProducts.values())copyFileSync('preview/products/home-slider/'+file,'dist/products/home-slider/'+file)
 for(const [path,[description,body]] of Object.entries(pages)){
  const title=esc(path==='/'?c.seo[0]:c.menu[path]+' | Box For Less')
  const html=`<!doctype html><html lang="en-GH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -315,3 +315,7 @@ html{scroll-padding-top:var(--header)}
  #uc .partner-hero .actions{margin-top:20px;gap:9px}
  #uc .partner-hero .actions .pill{width:100%;padding:14px 15px;justify-content:center}
 }
+
+/* Homepage catalogue replaces stock art without changing the category controls. */
+.range-catalogue .coverflow-card img{object-fit:contain;background:#fff;border:1px solid var(--line);box-sizing:border-box}
+.range-catalogue .coverflow-product-name{font-weight:700;color:var(--ink)}
