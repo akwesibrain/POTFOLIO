@@ -10,34 +10,34 @@
     "/partner": "Partner With Us",
     "/contact": "Contact Us"
   },
-  "headline": "Quality food and FMCG products, supplied to businesses across Ghana.",
+  "headline": "Wholesale food and household goods across Ghana.",
   "intro": [
-    "Box For Less is a wholesale distributor of trusted brands, with reliable stock, competitive trade pricing and dependable delivery.",
-    "We connect international brands with local businesses, making quality products accessible to retailers, wholesalers and hospitality businesses throughout Ghana."
+    "We import from Lebanon and supply shops, wholesalers, restaurants and hotels in all 16 regions.",
+    "A supermarket restocking its shelves and a restaurant ordering by the case have different needs. Tell us what you buy and we’ll check what’s available."
   ],
   "benefits": [
     [
-      "Wide Brand Range",
-      "Discover a diverse selection of trusted international brands across food, beverages and household product categories."
+      "Food, drinks and household goods",
+      "Order pantry staples, coffee, snacks and cleaning products from the same supplier."
     ],
     [
-      "Reliable Supply",
-      "Our warehousing and distribution operations support dependable product supply and efficient order fulfilment."
+      "Delivery or collection",
+      "Tell us where you need the order. We’ll confirm the delivery or warehouse collection options."
     ],
     [
-      "Built for Trade",
-      "We provide competitive trade pricing and dedicated business support to help our customers grow."
+      "Trade orders",
+      "Ask us what comes by the case or in bulk, and what prices apply to your account."
     ]
   ],
-  "aboutTitle": "Connecting Global Brands with Ghanaian Businesses.",
+  "aboutTitle": "A Ghanaian wholesaler since 2023",
   "about": [
-    "Established in 2023, Box For Less is a Ghana-based FMCG importation, wholesale and distribution company dedicated to supplying quality products to businesses nationwide.",
-    "We import trusted brands from Lebanon and distribute them across all 16 regions of Ghana, serving supermarkets, retailers, wholesalers, restaurants, hotels and catering businesses.",
-    "Our approach is built on dependable supply, competitive trade pricing and strong business relationships. We understand the importance of consistent product availability and work to support the evolving needs of our customers.",
-    "As part of the Double A Group, Box For Less is committed to building sustainable partnerships and contributing to the growth of Ghana's wholesale and retail industries."
+    "Box For Less started in 2023. We import food, drinks and household goods from Lebanon and supply businesses in Ghana.",
+    "We serve supermarkets, independent shops, wholesalers, restaurants, hotels and caterers in all 16 regions.",
+    "Before you order, ask us what’s in stock, how items are packed and whether delivery or warehouse collection works for you.",
+    "Box For Less is part of the Double A Group."
   ],
-  "productsTitle": "A World of Trusted Brands.",
-  "productsIntro": "Explore our diverse portfolio of international food, beverage and household brands. Box For Less brings quality products from Lebanon to businesses throughout Ghana, offering a comprehensive selection tailored to the needs of retailers, wholesalers and hospitality businesses.",
+  "productsTitle": "What we supply",
+  "productsIntro": "See the food, drinks and household brands Box For Less imports from Lebanon and supplies to businesses across Ghana.",
   "brands": [
     "Al Amir",
     "Judi",
@@ -79,52 +79,112 @@
       ["1558961363-fa8fdf82db35", "Chocolate chip cookies in a paper-lined basket"]
     ]
   ],
-  "rangeTitle": "Explore Our Product Range.",
-  "rangeIntro": "From pantry staples to beverages and household essentials, we supply trusted products in case and bulk quantities to retailers, wholesalers and hospitality businesses across Ghana.",
+  "rangeTitle": "What you can order",
+  "rangeIntro": "We supply food, drinks and household goods by the case or in bulk. Ask us what’s in stock and which pack sizes are available.",
   "range": [
-    ["Spices & Seasonings", "Ground spices, blends and seasonings that bring authentic Lebanese flavour to retail shelves and professional kitchens.", "1596040033229-a9821ebd058d", "Assorted spices and dried chillies laid out on a wooden table", "Retail · Restaurants"],
-    ["Nuts & Snacks", "Roasted nuts, seeds and savoury snacks: fast-moving lines for supermarkets, convenience stores and hotels.", "1508061253366-f7da158b6d46", "A heap of whole roasted almonds", "Retail · Hotels"],
-    ["Coffee & Hot Drinks", "Coffee and hot beverage lines for retail shelves, offices, cafés and hospitality service.", "1447933601403-0c6688de566e", "Close-up of roasted coffee beans", "Retail · Cafés"],
-    ["Cooking Oils", "Olive and cooking oils for everyday home cooking and high-volume commercial kitchens.", "1474979266404-7eaacbcd87c5", "Glass bottle of olive oil beside fresh olives", "Retail · Catering"],
-    ["Juices & Soft Drinks", "Juices and soft drinks supplied by the case for shops, restaurants and catering businesses.", "1600271886742-f049cd451bba", "Glass of orange juice with a lemon slice and a straw", "Retail · Restaurants"],
-    ["Chocolate & Sweets", "Chocolates, sweets and confectionery for checkout counters, gift shelves and hospitality.", "1481391319762-47dff72954d9", "Open box of assorted chocolates", "Retail · Hotels"],
-    ["Biscuits & Bakery", "Biscuits, cookies and baked snacks with dependable availability for busy retail aisles.", "1558961363-fa8fdf82db35", "Chocolate chip cookies in a paper-lined basket", "Retail · Wholesale"],
-    ["Canned & Preserved Foods", "Canned vegetables, pulses and preserved foods with a long shelf life for reliable stock.", "1584263347416-85a696b4eda7", "Canned foods stacked on supermarket shelves", "Retail · Wholesale"],
-    ["Pasta, Rice & Grains", "Pasta, rice and dry grains: core pantry staples supplied in bulk quantities.", "1551462147-ff29053bfc14", "Jar of dried spaghetti beside nests of tagliatelle", "Wholesale · Catering"],
-    ["Household Essentials", "Cleaning and household products that keep homes, hotels and businesses running.", "1563453392212-326f5e854473", "Gloved hand holding a yellow cleaning spray bottle", "Retail · Hotels"]
+    [
+      "Spices & Seasonings",
+      "Ground spices and spice mixes for shops and restaurant kitchens.",
+      "1596040033229-a9821ebd058d",
+      "Assorted spices and dried chillies laid out on a wooden table",
+      "Retail · Restaurants"
+    ],
+    [
+      "Nuts & Snacks",
+      "Roasted nuts, seeds and savoury snacks for shelves, minibar trays or hotel shops.",
+      "1508061253366-f7da158b6d46",
+      "A heap of whole roasted almonds",
+      "Retail · Hotels"
+    ],
+    [
+      "Coffee & Hot Drinks",
+      "Coffee and hot drinks for supermarkets, offices, cafés and hotels.",
+      "1447933601403-0c6688de566e",
+      "Close-up of roasted coffee beans",
+      "Retail · Cafés"
+    ],
+    [
+      "Cooking Oils",
+      "Olive and cooking oils for shop shelves and commercial kitchens.",
+      "1474979266404-7eaacbcd87c5",
+      "Glass bottle of olive oil beside fresh olives",
+      "Retail · Catering"
+    ],
+    [
+      "Juices & Soft Drinks",
+      "Juices and soft drinks by the case for shops, restaurants and caterers.",
+      "1600271886742-f049cd451bba",
+      "Glass of orange juice with a lemon slice and a straw",
+      "Retail · Restaurants"
+    ],
+    [
+      "Chocolate & Sweets",
+      "Chocolates and sweets for checkout counters, gift displays and hotel shops.",
+      "1481391319762-47dff72954d9",
+      "Open box of assorted chocolates",
+      "Retail · Hotels"
+    ],
+    [
+      "Biscuits & Bakery",
+      "Biscuits, cookies and baked snacks for shops and wholesalers.",
+      "1558961363-fa8fdf82db35",
+      "Chocolate chip cookies in a paper-lined basket",
+      "Retail · Wholesale"
+    ],
+    [
+      "Canned & Preserved Foods",
+      "Tinned vegetables, pulses and other preserved foods for shops and wholesale orders.",
+      "1584263347416-85a696b4eda7",
+      "Canned foods stacked on supermarket shelves",
+      "Retail · Wholesale"
+    ],
+    [
+      "Pasta, Rice & Grains",
+      "Pasta, rice and grains for wholesale orders and catering kitchens.",
+      "1551462147-ff29053bfc14",
+      "Jar of dried spaghetti beside nests of tagliatelle",
+      "Wholesale · Catering"
+    ],
+    [
+      "Household Essentials",
+      "Cleaning products for shops, hotels and other businesses.",
+      "1563453392212-326f5e854473",
+      "Gloved hand holding a yellow cleaning spray bottle",
+      "Retail · Hotels"
+    ]
   ],
-  "servicesTitle": "Reliable Supply. Nationwide Distribution.",
-  "servicesIntro": "Box For Less provides wholesale supply and distribution services designed to help businesses maintain reliable stock and access quality international products.",
+  "servicesTitle": "Wholesale supply and delivery",
+  "servicesIntro": "Order by the case or in bulk. We can check stock, confirm your trade price and discuss delivery or warehouse collection before you place the order.",
   "services": [
     [
-      "Wholesale Supply",
-      "We supply food, beverages and FMCG products in case and bulk quantities to retailers, supermarkets, wholesalers and hospitality businesses."
+      "Wholesale orders",
+      "We supply shops, supermarkets, wholesalers and hospitality businesses with food, drinks and household goods."
     ],
     [
-      "International Importation",
-      "We source trusted products from Lebanon, connecting international suppliers with Ghana's retail and wholesale markets."
+      "Imports from Lebanon",
+      "We buy from suppliers in Lebanon and bring their goods into Ghana."
     ],
     [
-      "Nationwide Distribution",
-      "Our distribution network serves businesses across all 16 regions of Ghana, helping customers access quality products wherever they operate."
+      "Delivery across Ghana",
+      "We serve all 16 regions. Give us your delivery town so we can confirm the options for your order."
     ],
     [
-      "Warehousing and Collection",
-      "Our warehousing operations support product storage, order preparation and direct warehouse collection."
+      "Warehouse collection",
+      "If you’d rather collect, ask our team to confirm where and when your order will be ready."
     ],
     [
-      "Trade Account Pricing",
-      "We offer trade pricing based on customer categories and agreed account terms."
+      "Trade pricing",
+      "Your price depends on your type of business and the terms of your account."
     ],
     [
-      "Dedicated Customer Support",
-      "Our team supports customers with product enquiries, orders, stock availability and business account requirements."
+      "Help with orders",
+      "Call us to check stock, ask about pack sizes or get help with an order or your trade account."
     ]
   ],
   "network": [
-    "From Lebanon to Ghana.",
-    "Our international sourcing and local distribution operations connect trusted Lebanese brands with businesses throughout Ghana.",
-    "Through wholesale supply and dependable distribution, Box For Less supports customers across the country's 16 regions."
+    "Where we deliver",
+    "We supply businesses in all 16 regions of Ghana.",
+    "Tell us your town when you enquire so we can confirm delivery for your order."
   ],
   "regions": [
     "Greater Accra",
@@ -145,42 +205,42 @@
     "Ahafo"
   ],
   "partnerships": [
-    "Building Partnerships That Drive Growth.",
-    "Strong business relationships are at the heart of Box For Less. We work with businesses across the retail, wholesale and hospitality sectors, supporting their product supply and distribution needs."
+    "Who we work with",
+    "We supply shops, wholesalers and foodservice businesses in Ghana, and work with suppliers who want to sell here."
   ],
   "partners": [
-    "Let's Grow Together.",
-    "Whether you are a retailer seeking reliable wholesale supply or an international supplier looking to enter the Ghanaian market, Box For Less welcomes opportunities to build mutually beneficial business relationships.",
-    "Access a diverse selection of trusted products, competitive trade pricing and dedicated customer support.",
+    "Buy from us or supply us",
+    "Buy wholesale goods for your business in Ghana, or talk to us about supplying products for the Ghanaian market.",
+    "If you buy for a shop, restaurant, hotel or wholesale business, ask us for the catalogue and trade prices.",
     "Button: Become a Customer",
-    "Partner with Box For Less to introduce your products to businesses across Ghana through our wholesale and distribution network.",
+    "If you make or distribute products, tell us what you’d like to sell in Ghana.",
     "Button: Supply to Us"
   ],
   "why": [
     [
-      "Quality Products",
-      "A diverse range of trusted international products selected to meet business needs."
+      "Several categories in one order",
+      "Ask about pantry goods, snacks, drinks and cleaning products."
     ],
     [
-      "Nationwide Reach",
-      "Distribution coverage across all 16 regions of Ghana."
+      "Delivery across Ghana",
+      "We serve businesses in all 16 regions."
     ],
     [
-      "Competitive Trade Pricing",
-      "Trade pricing designed to support retailers, wholesalers and hospitality businesses."
+      "Prices for trade buyers",
+      "We’ll confirm the prices that apply to your account."
     ],
     [
-      "Dependable Supply",
-      "Warehousing and distribution operations focused on consistent product availability."
+      "Warehouse collection",
+      "Ask where and when you can collect your order."
     ],
     [
-      "Strong Business Relationships",
-      "A commitment to long-term partnerships with customers and suppliers."
+      "Speak to our team",
+      "Call to check stock or talk through your next order."
     ]
   ],
   "contact": [
-    "Let's Talk Business.",
-    "Have questions about our products, wholesale pricing, distribution services or partnership opportunities? Contact the Box For Less team to discuss how we can support your business."
+    "Call Box For Less",
+    "Ask about stock, case sizes, trade prices or delivery. If you’d like to supply us, tell us what you sell."
   ],
   "fields": [
     "Full name",
@@ -191,9 +251,9 @@
     "Subject",
     "Message"
   ],
-  "footer": "Box For Less is a Ghana-based FMCG importation, wholesale and distribution company connecting trusted international brands with businesses across Ghana.",
+  "footer": "We import food, drinks and household goods from Lebanon and supply businesses across Ghana.",
   "seo": [
-    "Box For Less | FMCG Importation & Wholesale Distribution Ghana",
-    "Box For Less imports trusted brands from Lebanon and supplies food, beverages and FMCG products to retailers, wholesalers and hospitality businesses across Ghana."
+    "Box For Less | Wholesale Food and Household Goods in Ghana",
+    "Box For Less imports food, drinks and household goods from Lebanon and supplies trade customers in all 16 regions of Ghana."
   ]
 }
