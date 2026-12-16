@@ -1,5 +1,5 @@
 import {icon,wordmark} from './art.mjs'
-import {existsSync,readdirSync,readFileSync,writeFileSync,mkdirSync,copyFileSync,rmSync} from 'node:fs'
+import {existsSync,readdirSync,readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 const read=name=>JSON.parse(readFileSync(name,'utf8'))
 const c=read('content.json'),pending=existsSync('pending.json')?read('pending.json'):{retail:[],hospitality:[],catalogue:[]}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -480,10 +480,10 @@ const brandStory=`<div class="route-showcase"><section class="route-hero" aria-l
  <figure class="route-market"><div class="route-products"><img src="/products/brand-story/equia-strawberry-jam.webp" alt="Equia strawberry jam"><img src="/products/brand-story/yamama-orange-blossom-water-750.webp" alt="Yamama orange blossom water"><img src="/products/brand-story/fantasia-wokkels.webp" alt="Fantasia Wokkels"></div><figcaption><p class="route-tab">03 / Supply</p><h3>On Ghanaian shelves</h3></figcaption></figure></div>
  <div class="route-proof route-tab"><span><b>Box For Less</b> / Ghana &nbsp;·&nbsp; <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Earth imagery: NASA</a></span><span>Retail &nbsp;/&nbsp; Wholesale &nbsp;/&nbsp; Hospitality</span></div>
 ${routeArchive}<div class="route-trade-link">${catalogue}</div></div></section></div>`
-const partnerNames=[...pending.retail,...pending.hospitality]
+const partnerNames=read('approved-partners.json')
 const partnerGrid=section('business-partners','<h2 id="business-partners">Business Partners</h2>'+
  '<div class="partner-window" role="region" aria-labelledby="business-partners" tabindex="0"><ul class="partner-grid">'+partnerNames.map((name,i)=>{
-  if(name==='Carrefour')return '<li><img class="partner-symbol partner-logo" src="/carrefour-logo.jpg" alt="" width="1200" height="628" loading="lazy" decoding="async"><span>Carrefour</span></li>'
+  if(name==='Carrefour')return '<li><img class="partner-symbol partner-logo" src="/partner-logos/carrefour.jpg" alt="" width="1200" height="628" loading="lazy" decoding="async"><span>Carrefour</span></li>'
   const x=(i%4)*250+15,y=Math.floor(i/4)*155+9
   return '<li><div aria-hidden="true" class="partner-symbol" style="background-position:'+x/7.8+'% '+y/8.24+'%"></div><span>'+esc(name)+'</span></li>'
  }).join('')+'</ul></div>')
@@ -547,16 +547,8 @@ const footer=`<footer class="rally-footer"><div class="footer-top"><div class="f
 <small>© 2026 Box For Less. All rights reserved. <span><a href="https://www.geoboundaries.org/api/current/gbOpen/GHA/ADM1/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span></small></footer>`
 
 mkdirSync('dist',{recursive:true})
-if(partnerNames.length)copyFileSync('review/partners.png','preview/partners.png')
-if(pending.clientsApproved){
- copyFileSync('review/partners.png','dist/partners.png')
- if(partnerNames.includes('Carrefour'))copyFileSync('preview/carrefour-logo.jpg','dist/carrefour-logo.jpg')
- else rmSync('dist/carrefour-logo.jpg',{force:true})
-}
-else{
- rmSync('dist/partners.png',{force:true})
- rmSync('dist/carrefour-logo.jpg',{force:true})
-}
+mkdirSync('dist/partner-logos',{recursive:true})
+for(const file of ['approved-sprite.png','carrefour.jpg'])copyFileSync('preview/partner-logos/'+file,'dist/partner-logos/'+file)
 for(const name of ['about-warehouse.jpg','partner-together.jpg','hero-atlas.webp','apple-touch-icon.png','icon-512.png','og.png','manrope.woff2','manrope-license.txt','favicon.png','logo.png','truck.avif','ship.avif','ocean.jpg','motion.js','coverflow.js','rally.js','marquee.js','partners.js','wake.svg','local.css','content.css','local.js','brand-story.css','brand-story.js','globe-blue-marble.webp','globe-blue-marble-poster.webp','products-cargo-hero.jpg'])copyFileSync('preview/'+name,'dist/'+name)
 mkdirSync('dist/products/featured',{recursive:true})
 for(const [,,,,file] of featuredItems)copyFileSync('preview/products/featured/'+file,'dist/products/featured/'+file)
@@ -576,6 +568,6 @@ for(const [path,[description,body]] of Object.entries(pages)){
  writeFileSync('preview/'+name+'.html',previewHtml.replace('<!--partner-grid-->',partnerNames.length?partnerGrid:''))
  const dir=path==='/'?'dist':'dist'+path
  mkdirSync(dir,{recursive:true})
- writeFileSync(dir+'/index.html',html.replace('<!--partner-grid-->',pending.clientsApproved?partnerGrid:''))
+ writeFileSync(dir+'/index.html',html.replace('<!--partner-grid-->',partnerNames.length?partnerGrid:''))
 }
 console.log('Built six static Box For Less pages in dist/')

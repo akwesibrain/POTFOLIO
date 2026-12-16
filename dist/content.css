@@ -33,7 +33,7 @@
 #uc .business-partners{background:#f2f3f5}
 .partner-grid{display:flex;flex:none;width:max-content;padding:0;margin:0;gap:var(--gap);list-style:none}
 .partner-grid li{flex:0 0 calc((100cqw + var(--gap))/var(--count) - var(--gap));min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:white;border-radius:10px;padding:clamp(10px,1.25vw,22px) 6px;color:#121b2d}
-.partner-symbol{width:min(100%,220px);aspect-ratio:220/106;background:url('/partners.png') no-repeat;background-size:454.545455% 877.35849%;flex:none}
+.partner-symbol{width:min(100%,220px);aspect-ratio:220/106;background:url('/partner-logos/approved-sprite.png') no-repeat;background-size:454.545455% 877.35849%;flex:none}
 .partner-symbol.partner-logo{background:none;object-fit:contain;height:auto}
 .partner-grid span{display:grid;align-items:center;min-height:2.5em;margin-top:.6em;line-height:1.25;font-size:clamp(13px,1.05vw,18px)}
 

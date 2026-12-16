@@ -27,3 +27,21 @@ test('Barista uses the logo in the public build',()=>{
   assert(html.includes('/brands/Barista.png'))
   assert(!html.includes('barista-instant-cappuccino.webp'))
 })
+
+for(const route of ['', 'about', 'partner']) {
+  test('/'+route+' publishes exactly the 22 cleared partners',()=>{
+    const html=readFileSync(join('dist',route,'index.html'),'utf8')
+    const section=html.match(/<section class="business-partners">.*?<\/section>/s)?.[0] || ''
+    assert.equal([...section.matchAll(/<li>/g)].length,22)
+    assert.match(section,/\/partner-logos\/carrefour\.jpg/)
+    assert.doesNotMatch(section,/shop.?rite/i)
+  })
+}
+test('publishes only dedicated partner assets, not review files',()=>{
+  assert(existsSync('dist/partner-logos/approved-sprite.png'))
+  assert(existsSync('dist/partner-logos/carrefour.jpg'))
+  assert(!existsSync('dist/pending.json'))
+  assert(!existsSync('dist/partners.png'))
+  assert(!existsSync('dist/review'))
+  assert.match(readFileSync('dist/content.css','utf8'),/\/partner-logos\/approved-sprite\.png/)
+})
