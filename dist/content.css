@@ -22,26 +22,19 @@
  #uc .distribution .names li{transition:none}
 }
 #uc .distribution .vessel .ship{transform:rotate(180deg)}
-#uc .truck-journey{--truck-height:min(19vw,36svh);--clearance:clamp(28px,3vw,60px);position:relative;margin:2em 0;padding-bottom:var(--truck-height)}
-#uc .truck-lane{height:var(--truck-height);position:relative}
-#uc .truck-lane .truck{position:relative;width:90%;height:100%;max-height:none;margin:0 auto;object-fit:contain;will-change:transform}
 #uc .truck-journey .cards{width:100%;margin:var(--clearance) 0}
 @media(min-width:768px) and (max-width:1050px){#uc .truck-journey .cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:767px){
- /* Run the truck edge to edge on phones so it is as large as the screen allows. */
- #uc .truck-journey{--truck-height:calc(98vw/4.339)}
- #uc .truck-lane{margin-inline:calc(-1*var(--pad))}
- #uc .truck-lane .truck{width:98%}
 
 }
 @media(prefers-reduced-motion:reduce){
- #uc .truck-journey{padding-bottom:0}
  #uc .truck-journey .cards{width:100%}
 }
 #uc .business-partners{background:#f2f3f5}
 .partner-grid{display:flex;flex:none;width:max-content;padding:0;margin:0;gap:var(--gap);list-style:none}
 .partner-grid li{flex:0 0 calc((100cqw + var(--gap))/var(--count) - var(--gap));min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:white;border-radius:10px;padding:clamp(10px,1.25vw,22px) 6px;color:#121b2d}
 .partner-symbol{width:min(100%,220px);aspect-ratio:220/106;background:url('/partners.png') no-repeat;background-size:454.545455% 877.35849%;flex:none}
+.partner-symbol.partner-logo{background:none;object-fit:contain;height:auto}
 .partner-grid span{display:grid;align-items:center;min-height:2.5em;margin-top:.6em;line-height:1.25;font-size:clamp(13px,1.05vw,18px)}
 
 #business-partners{scroll-margin-top:105px}
@@ -314,4 +307,47 @@ html{scroll-padding-top:var(--header)}
  #uc .partner-hero .live-title p{margin-top:14px}
  #uc .partner-hero .actions{margin-top:20px;gap:9px}
  #uc .partner-hero .actions .pill{width:100%;padding:14px 15px;justify-content:center}
+}
+
+/* Homepage catalogue replaces stock art without changing the category controls. */
+.range-catalogue .coverflow-card img{object-fit:contain;background:#fff;border:1px solid var(--line);box-sizing:border-box}
+.range-catalogue .coverflow-product-name{font-weight:700;color:var(--ink)}
+
+/* Each pass has its own fixed lane. The trailer and logo move as one layer. */
+#uc .truck-journey{--truck-height:min(19vw,36svh);--clearance:clamp(28px,3vw,60px);position:relative}
+#uc .truck-lane{position:relative;display:grid;place-items:center;height:var(--truck-height);overflow:clip;overflow-clip-margin:10px;pointer-events:none}
+#uc .truck{position:relative;width:min(90%,calc(var(--truck-height) * 2664 / 614));aspect-ratio:2664 / 614;transform:translate3d(var(--truck-x,0px),0,0);user-select:none}
+#uc .truck-vehicle{display:block;width:100%;height:auto;max-height:none}
+#uc .truck-brand{position:absolute;display:flex;align-items:center;justify-content:center;left:39%;top:35%;width:58%;transform:translate(-50%,-50%);color:#0a2349;container-type:inline-size;white-space:nowrap}
+#uc .truck-brand img{display:block;width:22%;height:auto}
+#uc .truck-brand b{font-size:8.2cqw;font-weight:800;line-height:1;letter-spacing:-.055em;text-shadow:0 1px #ffffffbf;margin-left:3%}
+#uc .truck-lane-return{visibility:hidden}
+#uc .truck-lane-return[data-truck-active]{visibility:visible}
+.truck-viewport-gauge{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+@media(max-width:767px){
+ #uc .truck-journey{--truck-height:calc(98vw * 614 / 2664)}
+ #uc .truck-lane{margin-inline:calc(-1*var(--pad))}
+ #uc .truck{width:min(98%,calc(var(--truck-height) * 2664 / 614))}
+}
+@media(prefers-reduced-motion:reduce){
+ #uc .truck{transform:none}
+ #uc .truck-lane-return{display:none}
+}
+
+/* Brand carousel: one consistent title-and-image card; the product range page is unchanged. */
+.range-brands .coverflow{--cf-card:clamp(210px,30vw,352px)}
+.range-brands .coverflow-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-sizing:border-box}
+.brand-slider-title{display:grid;place-items:center;box-sizing:border-box;block-size:clamp(46px,5.4vw,68px);margin:0;padding:6px 10px;box-shadow:inset 0 3px 0 var(--gold);background:var(--ink);color:white;text-align:center;font-size:clamp(15px,2.15vw,24px);font-weight:800;line-height:1.1}
+.brand-slider-media{box-sizing:border-box;block-size:calc(var(--cf-card) - clamp(46px,5.4vw,68px) - 2px);padding:clamp(9px,1.6vw,19px) 14px}
+.range-brands .brand-slider-media img{height:100%;object-fit:contain;aspect-ratio:auto;border-radius:0;background:#fff}
+.range-brands .brand-slider-logo{padding:clamp(27px,4vw,62px)}
+.range-brands .coverflow-card figcaption{margin:0;padding:0 14px 14px}
+.range-brands .coverflow.ready .coverflow-card figcaption{padding:0}
+.range-brands .coverflow-caption{min-height:6.7em}
+#uc .range-brands .brand-slider-product{margin:0 0 6px;color:var(--ink);font-weight:800}
+@media(max-width:767px){
+ .range-brands .coverflow{--cf-card:min(66vw,300px)}
+ .range-brands .coverflow-frame{padding:28px 0 37px}
+ .range-brands .coverflow-caption{min-height:7.2em}
+ .range-brands .coverflow-dots{margin-top:8px}
 }

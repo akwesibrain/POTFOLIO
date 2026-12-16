@@ -140,9 +140,9 @@ function loadImage(src){
 }
 // Packs every photo, cover-cropped to the card shape, into one canvas. Cards start as plain pale-blue tiles and
 // each photo is painted in as soon as it arrives (onTile), so the hero never sits empty on a slow connection.
-function buildAtlas(srcs,ratio,maxTex,onTile){
+function buildAtlas(srcs,ratio,maxTex,packed,onTile){
  const n=Math.max(1,srcs.length),cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols)
- let cw=Math.min(720,Math.floor(maxTex/cols)),ch=Math.round(cw/ratio)
+ let cw=Math.min(540,Math.floor(maxTex/cols)),ch=Math.round(cw/ratio)
  if(ch*rows>maxTex){ch=Math.floor(maxTex/rows);cw=Math.round(ch*ratio)}
  const canvas=document.createElement('canvas')
  canvas.width=cols*cw
@@ -150,7 +150,7 @@ function buildAtlas(srcs,ratio,maxTex,onTile){
  const ctx=canvas.getContext('2d')
  ctx.fillStyle='#dce7f1'
  ctx.fillRect(0,0,canvas.width,canvas.height)
- srcs.forEach((src,i)=>loadImage(src).then(img=>{
+ const fallback=()=>srcs.forEach((src,i)=>loadImage(src).then(img=>{
   if(!img?.naturalWidth)return
   const x=(i%cols)*cw,y=Math.floor(i/cols)*ch
   const s=Math.max(cw/img.naturalWidth,ch/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s
@@ -162,6 +162,11 @@ function buildAtlas(srcs,ratio,maxTex,onTile){
   ctx.restore()
   onTile()
  }))
+ packed.then(image=>{
+  if(!image?.naturalWidth||cols!==4||rows!==4){fallback();return}
+  ctx.drawImage(image,0,0,canvas.width,canvas.height)
+  onTile()
+ })
  return {canvas,cols,rows}
 }
 
@@ -172,6 +177,7 @@ function marquee(root){
  let total=0
  for(const r of rows){offsets.push(total);total+=r.length}
  const srcs=rows.flat().map(p=>p.src)
+ const packed=loadImage('/hero-atlas.webp')
  // pos[r] = which card of row r sits in the middle; vel[r] in cards per second.
  const pos=[.15,.55,.35,0],vel=[0,0,0,0]
  const drag={active:false,rows:[],x:0,starts:[],lastX:0,lastT:0,v:0}
@@ -203,13 +209,12 @@ function marquee(root){
    const el=flat.rows[r],n=list.length,copies=(Math.ceil(size.w/(2*n*step))+1)*2+1
    el.style.cssText=`top:${size.h/2+(r-(rowCount-1)/2)*pitch-cardH/2}px;height:${cardH}px`
    el.replaceChildren(...Array.from({length:copies*n},(_,j)=>{
-    const img=document.createElement('img')
-    img.src=list[j%n].src
-    img.alt=''
-    img.crossOrigin='anonymous'
-    img.draggable=false
-    img.style.cssText=`left:${j*step}px;width:${cardW}px;height:${cardH}px;border-radius:${settings.radius}px`
-    return img
+    const tile=document.createElement('span')
+    const index=offsets[r]+j%n
+    const position=(index%4)*100/3+'% '+Math.floor(index/4)*100/3+'%'
+    tile.style.cssText=`position:absolute;display:block;left:${j*step}px;width:${cardW}px;height:${cardH}px;border-radius:${settings.radius}px;background:#dce7f1 url('/hero-atlas.webp') ${position}/400% 400% no-repeat`
+    packed.then(img=>{if(!img?.naturalWidth){tile.style.backgroundImage=`url('${list[j%n].src}')`;tile.style.backgroundSize='cover';tile.style.backgroundPosition='center'}})
+    return tile
    }))
   })
  }
@@ -232,7 +237,7 @@ function marquee(root){
    run()
   }
   // Photos arriving close together share one texture upload.
-  const built=buildAtlas(srcs,ratio,state.maxTex,()=>{
+  const built=buildAtlas(srcs,ratio,state.maxTex,packed,()=>{
    if(queued)return
    queued=true
    requestAnimationFrame(()=>{queued=false;upload()})
@@ -250,7 +255,7 @@ function marquee(root){
    return
   }
   if(!state||!atlas)return
-  const dpr=Math.min(devicePixelRatio||1,1.5),W=Math.max(1,Math.round(size.w*dpr)),H=Math.max(1,Math.round(size.h*dpr))
+  const dpr=Math.min(devicePixelRatio||1,size.w<=767?1:1.5),W=Math.max(1,Math.round(size.w*dpr)),H=Math.max(1,Math.round(size.h*dpr))
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
   const {gl,u}=state
   gl.viewport(0,0,W,H)
@@ -297,12 +302,14 @@ function marquee(root){
   }
   return moved||drag.active
  }
+ let lastPaint=-Infinity
  function tick(time){
   raf=0
   const moved=advance(time)
   // With reduced motion nothing drifts or ripples, so stop drawing once the rows settle.
   if(reduced.matches&&!moved&&!dirty){last=0;return}
-  draw(time)
+  // Keep interactions immediate while limiting GPU work on phones.
+  if(size.w>767||drag.active||dirty||time-lastPaint>=32){draw(time);lastPaint=time}
   run()
  }
  // Animate only while the hero is on screen and the tab is visible; otherwise draw once when something changes.
