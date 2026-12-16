@@ -10,7 +10,7 @@ A static wholesale portfolio for Box For Less. The public build serves six pages
 
 Edit `content.json` for company and service copy, `build.mjs` for page templates, and the assets in `preview/` for styles, scripts and photos. Rebuild after changes. Run `npm run lint` and `node --test tests/site-smoke.mjs` before pushing.
 
-`pending.json` and partner review assets are local only. Keep approval flags off until the relevant content is cleared for publication. The site directs customers to the contact page; it does not submit online enquiries.
+`pending.json` and partner review assets are local only. Only the approved entries in approved-partners.json and their dedicated public logo assets are published. Do not copy the review directory or pending.json to the public build. The site directs customers to the contact page; it does not submit online enquiries.
 
 ## Credits
 
